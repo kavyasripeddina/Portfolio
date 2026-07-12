@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4C1D95; /* Violet */
+  --color-secondary: #B284BE; /* African Violet */
+  --color-coral: #B284BE;
+  --color-mist: #4C1D95;
+  --color-rose-tint: #F3E8FF; /* Light lavender-violet tint */
+  
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", "Poppins", system-ui, sans-serif;
+  
+  --shadow-premium: 0 10px 30px -10px rgba(76, 29, 149, 0.1);
+  --shadow-premium-dark: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: #FFFFFF;
+    color: #111827;
+    transition: background-color 300ms, color 300ms;
+    overflow-x: hidden;
+  }
+
+  /* When dark mode class is applied to root html */
+  html.dark body {
+    background-color: #0F172A;
+    color: #F8FAFC;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(178, 132, 190, 0.3); /* African Violet */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(178, 132, 190, 0.6);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(76, 29, 149, 0.15);
+}
+
+html.dark .glass-card {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom typing cursor */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { color: transparent }
+  50% { color: #B284BE; }
+}
+
+/* Floating Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float-slow {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float 6s ease-in-out infinite 1.5s;
+}
+
+/* Text Selection colors */
+::selection {
+  background-color: rgba(178, 132, 190, 0.2);
+  color: #4C1D95;
+}
+
+html.dark ::selection {
+  background-color: rgba(178, 132, 190, 0.3);
+  color: #FFFFFF;
+}
